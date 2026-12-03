@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Irrigation monitor</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">SMART BUILDING / LOCAL NETWORK</p>
+        <h1>Irrigation monitor</h1>
+        <p id="sync">Waiting for first reading</p>
+      </div>
+      <span id="connection" class="status">Connecting</span>
+    </header>
+
+    <div id="warning" role="status" hidden></div>
+
+    <section class="grid" aria-label="Sensor readings">
+      <article class="hero">
+        <div class="head">
+          <h2>Soil moisture</h2>
+          <span id="soil-label" class="status">Unknown</span>
+        </div>
+        <div class="value"><span id="soil">—</span><small>% GSM</small></div>
+        <div class="bar">
+          <div class="dry"></div>
+          <div class="target"></div>
+          <div class="wet"></div>
+          <div id="marker" hidden></div>
+        </div>
+        <div class="scale">
+          <span>0%</span>
+          <span>12% start</span>
+          <span>22% stop</span>
+          <span>25%</span>
+        </div>
+        <canvas id="soil-chart" aria-label="Soil moisture history" role="img"></canvas>
+      </article>
+
+      <article>
+        <h2>Soil sensor ADC</h2>
+        <div class="value"><span id="raw-adc">—</span><small>raw (0–4095)</small></div>
+        <p id="calibration-status" class="muted">Waiting for calibration status.</p>
+        <canvas id="adc-chart" aria-label="Raw soil ADC history" role="img"></canvas>
+      </article>
+
+      <article>
+        <h2>Temperature</h2>
+        <div class="value"><span id="temp">—</span><small>°C</small></div>
+        <canvas id="temp-chart" aria-label="Temperature history" role="img"></canvas>
+      </article>
+
+      <article>
+        <h2>Humidity</h2>
+        <div class="value"><span id="humidity">—</span><small>% RH</small></div>
+        <canvas id="humidity-chart" aria-label="Humidity history" role="img"></canvas>
+      </article>
+
+      <article>
+        <h2>Reservoir</h2>
+        <div class="value"><span id="tank">—</span><small>%</small></div>
+        <p id="tank-status">Unknown</p>
+        <p class="muted">Estimate limited by ultrasonic blind zone.</p>
+      </article>
+
+      <article>
+        <h2>Pump output</h2>
+        <div class="value" id="pump">—</div>
+        <p id="controller">Controller: unknown</p>
+        <p class="muted">Automatic control on ESP32. No remote actuation.</p>
+      </article>
+    </section>
+
+    <footer>Charts show the latest 120 received snapshots, spaced by actual receive time. Regular reporting: 5 s; state changes: immediate. Stale readings are not live.</footer>
+  </main>
+</body>
+</html>

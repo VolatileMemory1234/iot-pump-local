@@ -1,0 +1,23 @@
+# Dependencies & build caches
+node_modules/
+esp32-firmware/.pio/
+esp32-firmware/.vscode/
+*.wifi-backup
+
+# Local secrets (never commit)
+backend/.env
+esp32-firmware/include/secrets.h
+
+# Runtime SQLite database & WAL sidecars
+backend/data/*.db
+backend/data/*.db-shm
+backend/data/*.db-wal
+
+# Tunnel binaries & local configs
+cloudflared.exe
+cloudflared.exe.exe
+config.yml
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db

@@ -1,0 +1,5 @@
+IRRIGATION CALIBRATION VISIBILITY UPDATE
+Dashboard works with your already flashed live USB firmware. No reflash needed.
+Stop backend or leave running (assets read per request). Back up existing iot-webapp/app.js and index.html. Copy both replacement files to existing iot-webapp folder. Ctrl+F5 locally and on remote browser. No database, API, bridge, or credentials changes.
+Optional firmware: IrrigationLive/IrrigationLive.ino and main.cpp are a copy of the prior live update with only soil diagnostic range labels added. Keep pump supply disconnected, save prior firmware, stop USB bridge, verify and upload only if desired; close IDE before restarting bridge. Reporting remains 5 s. No pump or calibration algorithm changes.
+ADC anchors: 2369=0%, 1695.24=12.5%, 1530=25%. Outside range, GSM is capped, not a validated estimate. Raw ADC remains visible. The extra serial label does not change JSON. Do not remove clamps or modify pump thresholds without new calibration and supervised validation. Firmware not compiled against actual Arduino toolchain or tested on board.

@@ -1,0 +1,26 @@
+USB RESTORE - WINDOWS / COM3
+
+Original v2 dashboard and API retained. Server defaults to localhost.
+This archive does not contain the historical database or the exact flashed USB firmware source.
+The esp32-firmware folder is the original Wi-Fi source, retained for reference only.
+Do NOT upload it to the ESP32 currently running USB telemetry.
+
+1. Stop any old backend and USB bridge with Ctrl+C. Close Arduino IDE / Serial Monitor.
+2. Extract this package into a new folder; do not overwrite your existing project/data.
+3. From the extracted iot-pump-local folder, open PowerShell:
+   cd backend
+   .\setup.cmd
+   .\start.cmd
+4. In another PowerShell in the extracted iot-pump-local folder:
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\irrigation-usb.ps1 -Mode Bridge -Port COM3
+5. With pump power disconnected, press EN once if needed.
+6. Open http://localhost:3000. Look for [USB -> HTTP 200] in the bridge.
+   The ESP32 normally sends telemetry every 120 seconds or on state changes.
+   Raw soil logs are hidden by default. Add -ShowSerial for all serial logs.
+   If the console title starts with Select, press Esc to exit selection mode.
+   If the PowerShell prompt is visible, the bridge is no longer running.
+7. To migrate historical data, stop both backends and copy the entire original v2 backend/data
+   folder to the new backend before starting it. Do not mix databases from different versions
+   without checking the schema. This package starts with an empty database.
+
+The USB bridge is not tested on Windows here. The backend integration tests were run in Linux.
